@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Finanzas</title>
+    <link rel="stylesheet" href="css/login.css"> 
+</head>
+<body>
+    <div class="contenedor-login">
+        <form id="formulario-usuario" class="tarjeta-login">
+            <h2>Crear Cuenta</h2>
+            <p>Regístrate para empezar a administrar tus finanzas</p>
+            
+            <div class="grupo-input">
+                <label for="usr-nombre">Nombre Completo</label>
+                <input type="text" id="usr-nombre" >
+            </div>
+
+            <div class="grupo-input">
+                <label for="usr-correo">Correo Electrónico</label>
+                <input type="email" id="usr-correo" required placeholder="correo@ejemplo.com">
+            </div>
+
+            <div class="grupo-input">
+                <label for="usr-password">Contraseña</label>
+                <input type="password" id="usr-password" required placeholder="Mínimo 6 caracteres" minlength="6">
+            </div>
+
+            <button type="submit" class="btn-acceder">Registrarme</button>
+            
+            <p class="redireccion-texto">
+                ¿Ya tienes cuenta? <a href="login.html">Inicia Sesión aquí</a>
+            </p>
+        </form>
+    </div>
+
+    <script src="js/registro.js"></script>
+</body>
+</html>

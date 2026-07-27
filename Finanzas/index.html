@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WalletSafe - Educación Financiera y Simulador</title>
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h2>WalletSafe</h2>
+        </div>
+        <nav>
+            <a href="#tips">Tips de Ahorro</a>
+            <a href="#simulador">Simulador</a>
+            <a href="#contacto">Contáctanos</a> <a href="login.html" class="btn-nav-login">Iniciar Sesión</a>
+            <a href="registro.html">Registrarse</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Toma el Control de tu Dinero</h1>
+        <p>Aprende a gestionar tus presupuestos, calcula tus metas de ahorro e impulsa tu tranquilidad financiera.</p>
+        <a href="registro.html" class="btn-hero">Crear Cuenta Gratis</a>
+    </section>
+
+    <div class="contenedor" id="tips">
+        <h2 class="titulo-seccion">Educación Financiera y Tips de Ahorro</h2>
+        <div class="grid-tips">
+            <div class="tarjeta-tip">
+                <h3>Regla 50 / 30 / 20</h3>
+                <p>Destina el 50% de tus ingresos a necesidades básicas, el 30% a gustos u ocio, y el 20% exclusivamente al ahorro o inversión.</p>
+            </div>
+            <div class="tarjeta-tip">
+                <h3>Elimina Gastos Hormiga</h3>
+                <p>Identifica pequeñas compras diarias (café, snacks, suscripciones no usadas) que a fin de mes representan un gran impacto presupuestal.</p>
+            </div>
+            <div class="tarjeta-tip">
+                <h3>Fondo de Emergencia</h3>
+                <p>Guarda entre 3 y 6 meses de tus gastos fijos para estar protegido ante eventualidades médicas, imprevistos o desempleo.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="contenedor" id="simulador">
+        <div class="seccion-simulador">
+            <h2 class="titulo-seccion">Simulador de Ahorro con Tasa de Interés</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 25px;">Calcula cuánto crecerá tu dinero proyectado con ahorros mensuales y tasa anual estimada en Pesos Mexicanos.</p>
+            
+            <form id="form-simulador">
+                <div class="form-simulador">
+                    <div class="grupo-simulador">
+                        <label for="monto-inicial">Ahorro Inicial ($ MXN):</label>
+                        <input type="number" id="monto-inicial" value="1000" min="0" step="100" required>
+                    </div>
+                    <div class="grupo-simulador">
+                        <label for="aporte-mensual">Depósito Mensual ($ MXN):</label>
+                        <input type="number" id="aporte-mensual" value="500" min="0" step="50" required>
+                    </div>
+                    <div class="grupo-simulador">
+                        <label for="tasa-anual">Tasa Anual Estimada (%):</label>
+                        <input type="number" id="tasa-anual" value="10" min="0" max="100" step="0.5" required>
+                    </div>
+                    <div class="grupo-simulador">
+                        <label for="plazo-meses">Plazo (Meses):</label>
+                        <input type="number" id="plazo-meses" value="12" min="1" max="360" required>
+                    </div>
+                </div>
+                <button type="button" class="btn-calcular" onclick="calcularAhorro()">Calcular Rendimiento</button>
+            </form>
+
+            <div id="resultado-simulador" class="resultado-simulador">
+                <h4>Resumen de tu Proyección Financiera</h4>
+                <div class="res-item">Total Aportado: <strong id="res-aportado">$0.00 MXN</strong></div>
+                <div class="res-item">Intereses Generados: <strong id="res-interes" style="color: #2980b9;">$0.00 MXN</strong></div>
+                <div class="res-item" style="margin-top: 10px;">Monto Final Estimado: <span class="res-destacado" id="res-total">$0.00 MXN</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contenedor" id="contacto">
+        <h2 class="titulo-seccion">Centro de Ayuda</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 25px;">¿Tienes problemas con tu cuenta, dudas sobre el simulador o quieres dejarnos una sugerencia? Llena el formulario.</p>
+        
+        <form class="form-contacto" action="backend/procesar_contacto.php" method="POST">
+            <div class="grupo-form">
+                <label for="nombre">Nombre Completo:</label>
+                <input type="text" id="nombre" name="nombre">
+            </div>
+
+            <div class="grupo-form">
+                <label for="correo">Correo Electrónico:</label>
+                <input type="email" id="correo" name="correo" placeholder="tu@correo.com" required>
+            </div>
+
+            <div class="grupo-form">
+                <label for="motivo">¿En qué podemos ayudarte?</label>
+                <select id="motivo" name="motivo" required>
+                    <option value="" disabled selected>Selecciona una opción...</option>
+                    <optgroup label="Página Principal">
+                        <option value="simulador">Duda sobre el Simulador de Ahorro</option>
+                        <option value="tips">Sugerencia sobre Tips Financieros</option>
+                    </optgroup>
+                    <optgroup label="Plataforma y Usuarios">
+                        <option value="dashboard">Problema con mi Dashboard / Presupuesto</option>
+                        <option value="historial">Error al registrar un movimiento</option>
+                        <option value="cuenta">Problemas para Iniciar Sesión / Registro</option>
+                    </optgroup>
+                    <optgroup label="Otros">
+                        <option value="general">Contacto General</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="grupo-form">
+                <label for="mensaje">Describe tu situación:</label>
+                <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe aquí todos los detalles..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 WalletSafe. Plataforma educativa y de gestión presupuestal.</p>
+    </footer>
+
+    <script>
+        // Función del Simulador de Ahorro
+        function calcularAhorro() {
+            const inicial = parseFloat(document.getElementById('monto-inicial').value) || 0;
+            const mensual = parseFloat(document.getElementById('aporte-mensual').value) || 0;
+            const tasaAnual = parseFloat(document.getElementById('tasa-anual').value) || 0;
+            const meses = parseInt(document.getElementById('plazo-meses').value) || 0;
+
+            const tasaMensual = (tasaAnual / 100) / 12;
+            let total = inicial;
+            let totalAportado = inicial + (mensual * meses);
+
+            for (let i = 0; i < meses; i++) {
+                total = (total + mensual) * (1 + tasaMensual);
+            }
+
+            const interesGanado = total - totalAportado;
+
+            // Formatear números a Pesos Mexicanos (MXN)
+            const formato = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+
+            document.getElementById('res-aportado').textContent = formato.format(totalAportado);
+            document.getElementById('res-interes').textContent = formato.format(interesGanado > 0 ? interesGanado : 0);
+            document.getElementById('res-total').textContent = formato.format(total);
+
+            document.getElementById('resultado-simulador').style.display = 'block';
+        }
+
+        // Script del Formulario de Contacto (Revisa si en la URL dice ?exito=1)
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('exito')) {
+            alert('¡Gracias! Hemos recibido tu mensaje. Te contactaremos pronto.');
+            // Limpiamos la URL para que no siga saliendo la alerta si recarga la página
+            window.history.replaceState(null, null, window.location.pathname);
+        }
+    </script>
+</body>
+</html>

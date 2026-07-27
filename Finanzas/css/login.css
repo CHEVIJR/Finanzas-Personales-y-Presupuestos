@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Archivo: css/login.css
+   Propósito: Estilos para las vistas de Login y Registro (Responsivo)
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* * SECCIÓN: LAYOUT PRINCIPAL (BODY)
+ * Funcionalidad: Centra perfectamente la tarjeta de login en la pantalla.
+ * Observación: Flexbox con justify-content y align-items en 'center' junto con min-height: 100vh.
+ */
+body {
+    background-color: #2c3e50;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.contenedor-login {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* * SECCIÓN: TARJETA DE AUTENTICACIÓN
+ * Funcionalidad: Modelo de caja aplicado para contener el formulario (padding, border-radius, sombra).
+ */
+.tarjeta-login {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 15px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.tarjeta-login h2 { 
+    margin-bottom: 10px; 
+    color: #2c3e50; 
+}
+
+.tarjeta-login p { 
+    margin-bottom: 30px; 
+    color: #7f8c8d; 
+    font-size: 0.9rem; 
+}
+
+/* Estilos de formulario interno */
+.grupo-input {
+    margin-bottom: 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.grupo-input label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #34495e;
+    margin-bottom: 6px;
+}
+
+.grupo-input input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.grupo-input input:focus {
+    border-color: #1abc9c;
+}
+
+.btn-acceder {
+    width: 100%;
+    padding: 12px;
+    background-color: #1abc9c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-acceder:hover { 
+    background-color: #16a085; 
+}
+
+.redireccion-texto {
+    margin-top: 20px; 
+    font-size: 0.85rem; 
+    color: #7f8c8d;
+}
+
+.redireccion-texto a {
+    color: #1abc9c; 
+    text-decoration: none; 
+    font-weight: bold;
+}
+
+/* Bloque para mostrar mensajes de error desde el Backend */
+.error-texto {
+    color: #e74c3c;
+    margin-top: 15px;
+    font-size: 0.85rem;
+    background: #fdeaea;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #f5b7b1;
+}
+
+/* Responsividad para pantallas muy pequeñas */
+@media (max-width: 480px) {
+    .tarjeta-login {
+        padding: 30px 20px;
+    }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte y Contacto - WalletSafe</title>
+    <link rel="stylesheet" href="css/landing.css"> 
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h2>WalletSafe</h2>
+        </div>
+        <nav>
+            <a href="#" onclick="history.back(); return false;">← Volver atrás</a>
+            <a href="backend/logout.php" style="color: #e74c3c; font-weight: bold;">Cerrar Sesión</a>
+        </nav>
+    </header>
+
+    <div class="contenedor" style="min-height: 60vh;">
+        <h2 class="titulo-seccion">Centro de Ayuda</h2>
+        <p class="descripcion">¿Tienes problemas con tu cuenta, dudas sobre el simulador o quieres dejarnos una sugerencia? Llena el formulario.</p>
+        
+        <form class="form-contacto" action="backend/procesar_contacto.php" method="POST">
+            <div class="grupo-form">
+                <label for="nombre">Nombre Completo:</label>
+                <input type="text" id="nombre" name="nombre">
+            </div>
+
+            <div class="grupo-form">
+                <label for="correo">Correo Electrónico:</label>
+                <input type="email" id="correo" name="correo" placeholder="tu@correo.com" required>
+            </div>
+
+            <div class="grupo-form">
+                <label for="motivo">¿En qué podemos ayudarte?</label>
+                <select id="motivo" name="motivo" required>
+                    <option value="" disabled selected>Selecciona una opción...</option>
+                    <optgroup label="Página Principal">
+                        <option value="simulador">Duda sobre el Simulador de Ahorro</option>
+                        <option value="tips">Sugerencia sobre Tips Financieros</option>
+                    </optgroup>
+                    <optgroup label="Plataforma y Usuarios">
+                        <option value="dashboard">Problema con mi Dashboard / Presupuesto</option>
+                        <option value="historial">Error al registrar un movimiento</option>
+                        <option value="cuenta">Problemas para Iniciar Sesión / Registro</option>
+                    </optgroup>
+                    <optgroup label="Otros">
+                        <option value="general">Contacto General</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="grupo-form">
+                <label for="mensaje">Describe tu situación:</label>
+                <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe aquí todos los detalles..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 WalletSafe. Plataforma educativa y de gestión presupuestal.</p>
+    </footer>
+
+    <script>
+        // Alerta de éxito si la URL trae el parámetro
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('exito')) {
+            alert('¡Gracias! Hemos recibido tu mensaje. Te contactaremos pronto.');
+            window.history.replaceState(null, null, window.location.pathname);
+        }
+    </script>
+</body>
+</html>
